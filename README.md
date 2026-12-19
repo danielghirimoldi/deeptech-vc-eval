@@ -1,5 +1,7 @@
 # ⚡ DeepTech & Climate Pre-Seed / Seed VC Platform
 
+**Live Public Demo:** https://deeptech-vc-eval.streamlit.app/
+
 An end-to-end Venture Capital sourcing, technical due diligence, and fund-math platform tailored specifically for **Pre-Seed & Seed** startups in **Sustainability, Electronic Engineering, Energy Engineering, and General DeepTech** (with a strict FinTech exclusion).
 
 Standard SaaS VC templates fail on early-stage hardware, energy, and climate companies where `ARR` and `NRR` do not exist yet. This platform separates **deterministic physics, techno-economic math, and VC fund math** from **multimodal LLM reasoning**, providing transparent **Data Confidence** scoring and adversarial Investment Committee critiques.
