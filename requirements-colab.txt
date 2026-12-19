@@ -1,0 +1,7 @@
+# Extra heavy compute / GPU packages for Google Colab ONLY (do not install on MacBook Air)
+google-genai>=1.0.0
+numpy>=1.26.0
+matplotlib>=3.8.0
+pandas>=2.2.0
+sentence-transformers>=3.0.0
+pypdf>=4.2.0
