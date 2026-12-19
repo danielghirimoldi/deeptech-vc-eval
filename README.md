@@ -60,3 +60,7 @@ streamlit run app.py
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+---
+
+*Designed and directed by Daniel Ghirimoldi with AI-assisted engineering via Google Antigravity.*
