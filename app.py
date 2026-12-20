@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import tempfile
+import urllib.parse
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -53,6 +54,7 @@ from deeptech_vc_eval.storage import (
     get_deal_record,
     list_deals,
     save_deal,
+    update_deal_report,
     update_deal_status,
 )
 from deeptech_vc_eval.thesis import (
@@ -607,6 +609,11 @@ if active_view == "🔍 Discover Startups":
 # ==============================================================================
 if active_view == "📊 Deal Pipeline & Compare":
     st.subheader("📊 Saved Deal Pipeline & Side-by-Side IC Comparison")
+    if _is_cloud:
+        st.caption(
+            "☁️ Cloud demo note: Streamlit Community Cloud uses ephemeral storage that resets after idle sleep. "
+            "Download your Boardroom HTML/JSON IC Memos or run locally for permanent SQLite persistence."
+        )
     deals = list_deals()
     if not deals:
         st.info("No startups saved yet. Run an evaluation in **⚡ Evaluate Startup** and it will be saved here automatically.")
@@ -878,9 +885,12 @@ if active_view == "💰 Fund Math & Deal Terms":
         if st.button(f"📎 Attach These Terms to {last_rep.startup_name}'s IC Memo", type="primary", use_container_width=True):
             last_rep.fund_return = f_res.to_dict()
             st.session_state["last_report"] = last_rep
+            last_deal_id = st.session_state.get("last_deal_id")
+            if last_deal_id:
+                update_deal_report(int(last_deal_id), last_rep)
             st.success(
                 f"Attached custom Deal Terms ({f_res.moic:.1f}x MOIC, {currency}{f_res.exit_needed_for_fund_returner_m:,.0f}M Fund-Returner) "
-                f"to **{last_rep.startup_name}**'s Boardroom HTML & Markdown IC Memo!"
+                f"to **{last_rep.startup_name}**'s Boardroom HTML/Markdown Memo and saved Deal Pipeline record!"
             )
 
     st.stop()
@@ -1089,6 +1099,7 @@ if run_btn:
             )
             st.session_state["last_report"] = report
             deal_id = save_deal(report)
+            st.session_state["last_deal_id"] = deal_id
             st.toast(f"Saved {report.startup_name} to Deal Pipeline (#{deal_id})")
     except Exception as exc:
         st.error(f"Evaluation failed: {exc}")
@@ -1236,6 +1247,22 @@ if report:
             st.info("TEA simulation was skipped (startup did not pass Mandate Gate).")
 
     with tab5:
+        st.subheader("🔎 Public Patent Search Shortcuts (100% Free & Open)")
+        patent_q = urllib.parse.quote_plus(
+            f"{report.startup_name} {report.sector.replace('_', ' ')}"
+        )
+        pl1, pl2 = st.columns(2)
+        pl1.link_button(
+            "🇪🇺 Search Espacenet (European Patent Office)",
+            f"https://worldwide.espacenet.com/patent/search?q={patent_q}",
+            use_container_width=True,
+        )
+        pl2.link_button(
+            "🌐 Search Google Patents",
+            f"https://patents.google.com/?q={patent_q}",
+            use_container_width=True,
+        )
+        st.divider()
         pa = report.prior_art
         if pa:
             st.info(f"**Novelty / Crowding Signal:** {pa.novelty_signal}")

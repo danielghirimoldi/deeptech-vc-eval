@@ -128,6 +128,26 @@ def get_sample_startup() -> StartupInput:
     )
 
 
+def _apply_physics_guardrails(
+    scorecard: List[Any],
+    total_score: float,
+    physics_flags: List[Any],
+    verdict: str,
+) -> Tuple[List[Any], float, str]:
+    """Deterministically enforce score/verdict caps when critical physics violations exist."""
+    has_critical = any(f.severity == "CRITICAL_PHYSICS_VIOLATION" for f in physics_flags)
+    if not has_critical:
+        return scorecard, total_score, verdict
+
+    for dim in scorecard:
+        if dim.name == "Technical & Physics Feasibility" and dim.score > 3.0:
+            dim.score = 3.0
+    recalc = round(sum(d.score * d.weight for d in scorecard), 2)
+    capped_total = min(recalc, 4.5)
+    safe_verdict = "PASS" if verdict in {"STRONG_INVEST", "DEEP_DILIGENCE", "PASS"} else verdict
+    return scorecard, capped_total, safe_verdict
+
+
 def evaluate_startup(
     startup: StartupInput,
     api_key: Optional[str] = None,
@@ -259,13 +279,11 @@ def evaluate_startup(
             tto_ip_watchpoints=str(raw_cap.get("tto_ip_watchpoints") or "Verify clean IP assignment and any university TTO royalties."),
         )
 
-        # Hard guardrail: critical physics violation caps verdict
-        has_critical_physics = any(
-            f.severity == "CRITICAL_PHYSICS_VIOLATION" for f in physics_flags
-        )
+        # Hard deterministic guardrail: critical physics violation caps Tech score, overall score & verdict
         verdict = str(synthesis.get("verdict") or "WATCHLIST")
-        if has_critical_physics and verdict == "STRONG_INVEST":
-            verdict = "WATCHLIST"
+        scorecard, total_score, verdict = _apply_physics_guardrails(
+            scorecard, total_score, physics_flags, verdict
+        )
 
         conf_pct, conf_label, conf_notes, tea_prov = compute_data_confidence(
             has_documents=bool(startup.document_paths),
@@ -419,6 +437,9 @@ def _run_demo_pipeline(
     ]
     scorecard, total_score = build_weighted_scorecard(raw_scorecard, custom_weights=custom_weights)
     verdict = "PASS" if has_critical else ("DEEP_DILIGENCE" if total_score >= 6.5 else "WATCHLIST")
+    scorecard, total_score, verdict = _apply_physics_guardrails(
+        scorecard, total_score, physics_flags, verdict
+    )
 
     perspectives = [
         ICAgentPerspective(

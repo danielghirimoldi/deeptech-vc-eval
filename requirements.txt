@@ -1,4 +1,4 @@
-# Ultra-lightweight MacBook Air dependencies (~100MB RAM total, zero local ML/PyTorch)
+# Ultra-lightweight core dependencies (~100MB RAM total, zero local ML/PyTorch)
 google-genai>=1.0.0
 streamlit>=1.36.0
 plotly>=5.22.0

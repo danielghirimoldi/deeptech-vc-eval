@@ -139,6 +139,21 @@ def update_deal_status(
         conn.commit()
 
 
+def update_deal_report(
+    deal_id: int,
+    report: EvaluationReport,
+    db_path: Path = DEFAULT_DB_PATH,
+) -> None:
+    """Persist an updated EvaluationReport JSON (e.g., after attaching custom Deal Terms)."""
+    payload = json.dumps(report.to_dict())
+    with _connect(db_path) as conn:
+        conn.execute(
+            "UPDATE deals SET report_json = ? WHERE id = ?",
+            (payload, deal_id),
+        )
+        conn.commit()
+
+
 def delete_deal(deal_id: int, db_path: Path = DEFAULT_DB_PATH) -> None:
     """Remove a deal from the local pipeline."""
     with _connect(db_path) as conn:
