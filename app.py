@@ -1,7 +1,7 @@
-"""Lightweight Streamlit Web UI for the DeepTech & Climate VC Evaluation Tool.
+"""Lightweight Streamlit Web UI for the DeepTech & Climate VC Evaluation Platform.
 
-Designed specifically for a 16GB MacBook Air:
-  - Runs at ~80-130 MB RAM (zero local LLMs, zero PyTorch, zero fan noise).
+Designed for ultra-lightweight local or cloud deployment:
+  - Runs at ~80-130 MB RAM (zero local LLMs, zero local PyTorch overhead).
   - Multimodal PDF/datasheet/chart reading runs in the cloud via Gemini API.
   - Heavy batch / GPU embedding workloads offload cleanly to the companion Colab notebook.
 
@@ -338,7 +338,7 @@ with st.sidebar:
         max_value=20000,
         value=5000,
         step=1000,
-        help="Even 20,000 iterations takes <0.2s on MacBook Air M5.",
+        help="Even 20,000 iterations takes <0.2s on standard CPUs.",
     )
     offline_prior_art = st.checkbox(
         "Skip live OpenAlex prior-art lookup",
@@ -373,7 +373,7 @@ with st.sidebar:
     st.markdown(
         "**Heavy Batch / GPU Compute?**\n\n"
         "Use `colab/DeepTech_VC_Colab_Worker.ipynb` in Google Colab for batch deck scoring "
-        "or GPU semantic prior-art reranking—zero load on your Mac."
+        "or GPU semantic prior-art reranking—offloaded to cloud GPUs."
     )
 
 
@@ -1140,14 +1140,14 @@ if report:
                 st.markdown(f"- {g}")
 
         if report.dutch_vc_matches:
-            st.subheader("🎯 Target Netherlands / Randstad Co-Investors (Utrecht Radius)")
-            st.caption("Ranked by vertical & stage fit, prioritizing funds within easy rail reach of Utrecht (Amsterdam, Delft, The Hague, Rotterdam + optional Eindhoven).")
+            st.subheader("🇳🇱 Netherlands / Benelux Co-Investor Syndication Map")
+            st.caption("Ranked by vertical and stage alignment across active Dutch Pre-Seed/Seed DeepTech and Climate funds.")
             st.dataframe(
                 [
                     {
                         "VC Fund": vc.get("name", ""),
                         "Hub": vc.get("city", ""),
-                        "Commute (Utrecht)": vc.get("commute_from_utrecht", ""),
+                        "Stage Focus": " / ".join(s.title() for s in (vc.get("stages") or [])),
                         "Mandate Focus": vc.get("focus_note", ""),
                         "Website": vc.get("website", ""),
                     }

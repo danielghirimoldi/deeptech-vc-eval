@@ -2,7 +2,7 @@
 
 Uses the official `google-genai` SDK to:
   1. Read PDF pitch decks, datasheets, schematics, and BOM files directly in the cloud
-     (zero local OCR/VLM load on a 16GB MacBook Air).
+     (zero local OCR/VLM load on lightweight hardware).
   2. Extract structured technical specs, TRL, TEA parameters, and prior-art queries.
   3. Run three specialized IC perspectives (Technical DD, Climate/Market, Bear Skeptic)
      grounded in deterministic physics flags, Monte Carlo TEA, and OpenAlex prior art.

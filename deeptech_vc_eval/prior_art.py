@@ -2,7 +2,7 @@
 
 OpenAlex (https://api.openalex.org) is free, requires no API key, and covers
 250M+ engineering, physics, energy, IEEE, and sustainability publications.
-Uses Python's standard library urllib so it adds zero RAM overhead on a MacBook Air.
+Uses Python's standard library urllib for minimal memory footprint.
 """
 
 from __future__ import annotations

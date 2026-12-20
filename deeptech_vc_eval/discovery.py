@@ -47,7 +47,7 @@ NL_UNIVERSITY_HUBS: Dict[str, str] = {
     "TU Delft": "I98358874",
     "University of Amsterdam (UvA)": "I887064364",
     "Wageningen University (WUR)": "I913481162",
-    "TU Eindhoven (TU/e - Outer Radius)": "I83019370",
+    "TU Eindhoven (TU/e)": "I83019370",
 }
 
 

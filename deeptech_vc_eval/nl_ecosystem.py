@@ -1,9 +1,8 @@
-"""Netherlands & Randstad DeepTech/Climate VC Ecosystem & Non-Dilutive Grant Matcher.
+"""Netherlands & Benelux DeepTech/Climate VC Syndication & Non-Dilutive Grant Matcher.
 
-Tailored around Utrecht (primary hub) + Amsterdam, Delft, Rotterdam, The Hague,
-Wageningen (<=50 min rail), with Eindhoven/Brainport tagged as optional outer radius.
-All entries are public ecosystem facts useful both for syndication/co-investor mapping
-and targeted VC career outreach.
+Covers active Pre-Seed/Seed DeepTech, Energy Transition, and Sustainability funds across
+the Randstad (Utrecht, Amsterdam, Delft, Rotterdam, The Hague) and Brainport Eindhoven,
+alongside Dutch & EU non-dilutive R&D grant programs.
 """
 
 from __future__ import annotations
@@ -18,7 +17,7 @@ class DutchVCProfile:
 
     name: str
     city: str
-    commute_from_utrecht: str
+    region_cluster: str
     stages: List[str]
     sectors: List[str]
     focus_note: str
@@ -32,7 +31,7 @@ DUTCH_DEEPTECH_VCS: List[DutchVCProfile] = [
     DutchVCProfile(
         name="ROM Utrecht Region",
         city="Utrecht",
-        commute_from_utrecht="0–15 min (local)",
+        region_cluster="Randstad (Utrecht)",
         stages=["pre-seed", "seed"],
         sectors=["sustainability", "energy_engineering", "general_tech"],
         focus_note="Regional development fund backing Utrecht-region energy transition, sustainability, and digital/health tech.",
@@ -41,7 +40,7 @@ DUTCH_DEEPTECH_VCS: List[DutchVCProfile] = [
     DutchVCProfile(
         name="SET Ventures",
         city="Amsterdam",
-        commute_from_utrecht="~25 min train",
+        region_cluster="Randstad (Amsterdam)",
         stages=["seed", "pre-seed"],
         sectors=["energy_engineering", "sustainability"],
         focus_note="Europe's leading specialist energy-transition VC (grid software, storage, electrification, smart energy).",
@@ -50,7 +49,7 @@ DUTCH_DEEPTECH_VCS: List[DutchVCProfile] = [
     DutchVCProfile(
         name="Forward.One",
         city="Amsterdam",
-        commute_from_utrecht="~25 min train",
+        region_cluster="Randstad (Amsterdam)",
         stages=["pre-seed", "seed"],
         sectors=["electronic_engineering", "energy_engineering", "general_tech"],
         focus_note="Dedicated high-tech hardware, robotics, semiconductors, photonics, and industrial DeepTech VC.",
@@ -59,7 +58,7 @@ DUTCH_DEEPTECH_VCS: List[DutchVCProfile] = [
     DutchVCProfile(
         name="Innovation Industries",
         city="Amsterdam / Eindhoven",
-        commute_from_utrecht="~25 min (Amsterdam HQ)",
+        region_cluster="Randstad / Brainport",
         stages=["pre-seed", "seed"],
         sectors=["electronic_engineering", "energy_engineering", "sustainability", "general_tech"],
         focus_note="Major Dutch DeepTech VC partnering closely with TU Delft, TU/e, UT, WUR, and TNO on hardware, semis & climate.",
@@ -68,7 +67,7 @@ DUTCH_DEEPTECH_VCS: List[DutchVCProfile] = [
     DutchVCProfile(
         name="SHIFT Invest",
         city="Amstelveen (Amsterdam)",
-        commute_from_utrecht="~35 min",
+        region_cluster="Randstad (Amsterdam)",
         stages=["pre-seed", "seed"],
         sectors=["sustainability", "energy_engineering"],
         focus_note="Impact VC focused on climate tech, circular materials, clean energy, and sustainable agrifood/water.",
@@ -77,7 +76,7 @@ DUTCH_DEEPTECH_VCS: List[DutchVCProfile] = [
     DutchVCProfile(
         name="Positron Ventures",
         city="Amsterdam",
-        commute_from_utrecht="~25 min train",
+        region_cluster="Randstad (Amsterdam)",
         stages=["pre-seed", "seed"],
         sectors=["electronic_engineering", "energy_engineering", "general_tech"],
         focus_note="European Pre-Seed DeepTech fund backing scientific founders in photonics, quantum, compute & materials.",
@@ -86,7 +85,7 @@ DUTCH_DEEPTECH_VCS: List[DutchVCProfile] = [
     DutchVCProfile(
         name="Rubio Impact Ventures",
         city="Amsterdam",
-        commute_from_utrecht="~25 min train",
+        region_cluster="Randstad (Amsterdam)",
         stages=["seed", "pre-seed"],
         sectors=["sustainability", "energy_engineering"],
         focus_note="Leading Dutch impact VC backing scalable circularity, decarbonization, and clean-tech solutions.",
@@ -95,7 +94,7 @@ DUTCH_DEEPTECH_VCS: List[DutchVCProfile] = [
     DutchVCProfile(
         name="UNIIQ (Zuid-Holland Proof-of-Concept)",
         city="Delft / Rotterdam",
-        commute_from_utrecht="~45 min train",
+        region_cluster="Randstad (Zuid-Holland)",
         stages=["pre-seed"],
         sectors=["sustainability", "electronic_engineering", "energy_engineering", "general_tech"],
         focus_note="€350K Pre-Seed proof-of-concept fund closely tied to TU Delft, YES!Delft, and Erasmus/Leiden spinouts.",
@@ -104,7 +103,7 @@ DUTCH_DEEPTECH_VCS: List[DutchVCProfile] = [
     DutchVCProfile(
         name="4impact",
         city="The Hague",
-        commute_from_utrecht="~40 min train",
+        region_cluster="Randstad (The Hague)",
         stages=["seed", "pre-seed"],
         sectors=["sustainability", "energy_engineering", "general_tech"],
         focus_note="Digital & tech-for-good VC focusing on climate/environment and circularity across the Benelux/DACH.",
@@ -113,7 +112,7 @@ DUTCH_DEEPTECH_VCS: List[DutchVCProfile] = [
     DutchVCProfile(
         name="Invest-NL",
         city="Amsterdam",
-        commute_from_utrecht="~25 min train",
+        region_cluster="Randstad (Amsterdam)",
         stages=["seed"],
         sectors=["sustainability", "energy_engineering", "electronic_engineering"],
         focus_note="Dutch National Promotional Institution co-investing in capital-intensive energy transition & DeepTech scale-ups.",
@@ -121,8 +120,8 @@ DUTCH_DEEPTECH_VCS: List[DutchVCProfile] = [
     ),
     DutchVCProfile(
         name="DeepTechXL",
-        city="Eindhoven (Outer Radius)",
-        commute_from_utrecht="~50 min direct train",
+        city="Eindhoven (Brainport)",
+        region_cluster="Brainport (Eindhoven)",
         stages=["pre-seed", "seed"],
         sectors=["electronic_engineering", "energy_engineering", "general_tech"],
         focus_note="Brainport DeepTech fund (ASML/Philips/TNO roots) backing photonics, semiconductors, and advanced hardware.",

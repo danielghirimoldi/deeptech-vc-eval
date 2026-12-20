@@ -159,15 +159,16 @@ def render_markdown_memo(report: EvaluationReport) -> str:
         lines.extend(
             [
                 "",
-                "## 11. Target Netherlands / Randstad Co-Investors (Utrecht Radius)",
+                "## 11. Netherlands / Benelux Co-Investor Syndication Map",
                 "",
-                "| VC Fund | Hub | Commute from Utrecht | Thesis Fit |",
+                "| VC Fund | Hub | Stage Focus | Thesis Fit |",
                 "| :--- | :--- | :--- | :--- |",
             ]
         )
         for vc in report.dutch_vc_matches:
+            stage_str = " / ".join(s.title() for s in (vc.get("stages") or []))
             lines.append(
-                f"| **{vc.get('name', '')}** | {vc.get('city', '')} | {vc.get('commute_from_utrecht', '')} | {vc.get('focus_note', '')} |"
+                f"| **{vc.get('name', '')}** | {vc.get('city', '')} | {stage_str} | {vc.get('focus_note', '')} |"
             )
 
     if report.diligence_questions:
@@ -279,11 +280,12 @@ def render_html_memo(report: EvaluationReport) -> str:
     grants_li = "".join(f"<li>{_esc(g)}</li>" for g in report.grant_fit)
     nl_vc_rows = ""
     for vc in report.dutch_vc_matches:
+        stage_str = " / ".join(s.title() for s in (vc.get("stages") or []))
         nl_vc_rows += f"""
         <tr>
           <td><strong>{_esc(vc.get('name'))}</strong></td>
           <td>{_esc(vc.get('city'))}</td>
-          <td>{_esc(vc.get('commute_from_utrecht'))}</td>
+          <td>{_esc(stage_str)}</td>
           <td>{_esc(vc.get('focus_note'))}</td>
         </tr>"""
 
@@ -366,7 +368,7 @@ def render_html_memo(report: EvaluationReport) -> str:
 
   {f'<div class="section"><h2>Dutch &amp; EU Non-Dilutive Grant Stack</h2><ul>{grants_li}</ul></div>' if grants_li else ''}
 
-  {f'<div class="section"><h2>Netherlands / Randstad Co-Investor Fit (Utrecht Radius)</h2><table><thead><tr><th>Fund</th><th>Hub</th><th>Commute (Utrecht)</th><th>Mandate Fit</th></tr></thead><tbody>{nl_vc_rows}</tbody></table></div>' if nl_vc_rows else ''}
+  {f'<div class="section"><h2>Netherlands / Benelux Co-Investor Syndication Map</h2><table><thead><tr><th>Fund</th><th>Hub</th><th>Stage Focus</th><th>Mandate Fit</th></tr></thead><tbody>{nl_vc_rows}</tbody></table></div>' if nl_vc_rows else ''}
 
   <div class="section">
     <h2>Top Founder Call Diligence Questions</h2>
