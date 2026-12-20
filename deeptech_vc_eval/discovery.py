@@ -34,7 +34,7 @@ OPENALEX_EU_WORKS_API = "https://api.openalex.org/works"
 
 DEFAULT_RSS_FEEDS: Dict[str, str] = {
     "Silicon Canals (NL)": "https://siliconcanals.com/feed/",
-    "Innovation Origins (NL DeepTech)": "https://innovationorigins.com/feed/",
+    "Tech.eu (EU DeepTech)": "https://tech.eu/feed/",
     "EU-Startups": "https://www.eu-startups.com/feed/",
     "TechCrunch Climate": "https://techcrunch.com/category/climate/feed/",
     "TechCrunch Hardware": "https://techcrunch.com/category/hardware/feed/",
@@ -567,7 +567,7 @@ def discover_nl_deeptech_radar(
     seen = set()
 
     if include_nl_news:
-        nl_feeds = ["Silicon Canals (NL)", "Innovation Origins (NL DeepTech)"]
+        nl_feeds = ["Silicon Canals (NL)", "Tech.eu (EU DeepTech)"]
         rss_items, rss_errs = scan_rss_feeds(
             selected_feeds=nl_feeds,
             keyword_filter=keyword,

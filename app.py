@@ -445,11 +445,11 @@ if active_view == "🔍 Discover Startups":
         )
         nl_max = nc3.slider("Max NL Leads", min_value=3, max_value=12, value=8)
         include_nl_news = st.checkbox(
-            "Include live Silicon Canals & Innovation Origins (NL) funding news",
+            "Include live Silicon Canals (NL) & Tech.eu funding news",
             value=True,
         )
         if st.button("🇳🇱 Scan Netherlands / Randstad DeepTech Radar", type="primary", use_container_width=True):
-            with st.spinner("Scanning Silicon Canals, Innovation Origins & Dutch university hubs (UU, TU Delft, UvA, WUR, TU/e)..."):
+            with st.spinner("Scanning Silicon Canals, Tech.eu & Dutch university hubs (UU, TU Delft, UvA, WUR, TU/e)..."):
                 first_kw = nl_kw.split(",")[0].strip() or "battery"
                 found, errs = discover_nl_deeptech_radar(
                     keyword=first_kw,
