@@ -171,8 +171,21 @@ def render_markdown_memo(report: EvaluationReport) -> str:
                 f"| **{vc.get('name', '')}** | {vc.get('city', '')} | {stage_str} | {vc.get('focus_note', '')} |"
             )
 
+    if report.fund_return:
+        fr = report.fund_return
+        cur = fr.get("currency", "€")
+        lines.extend(
+            [
+                "",
+                "## 12. Proposed Deal Terms & Fund-Return Math",
+                f"- **Initial Check / Entry Ownership:** `{cur}{fr.get('invested_m', 0)*1000:.0f}K` → `{fr.get('initial_ownership_pct', 0):.2f}%` entry (`{fr.get('exit_ownership_pct', 0):.2f}%` post-{fr.get('effective_dilution_pct', 0):.0f}% effective dilution)",
+                f"- **Target Exit (`{cur}{fr.get('target_exit_m', 0):.0f}M`):** `{cur}{fr.get('exit_proceeds_m', 0):.2f}M` proceeds · **`{fr.get('moic', 0):.1f}x MOIC`** · `{fr.get('fund_returned_pct', 0):.1f}%` of fund returned",
+                f"- **Thresholds:** `10x MOIC` needs `{cur}{fr.get('exit_needed_for_10x_m', 0):,.0f}M` exit · **`1x Fund-Returner` needs `{cur}{fr.get('exit_needed_for_fund_returner_m', 0):,.0f}M` exit**",
+            ]
+        )
+
     if report.diligence_questions:
-        lines.extend(["", "## 12. Top Founder Call Diligence Questions"])
+        lines.extend(["", "## 13. Top Founder Call Diligence Questions"])
         for idx, q in enumerate(report.diligence_questions, start=1):
             lines.append(f"{idx}. {q}")
 
@@ -276,6 +289,21 @@ def render_html_memo(report: EvaluationReport) -> str:
           <ul>{pts}{rfs}</ul>
         </div>"""
 
+    fund_html = ""
+    if report.fund_return:
+        fr = report.fund_return
+        cur = _esc(fr.get("currency", "€"))
+        fund_html = f"""
+        <div class="section">
+          <h2>Proposed Deal Terms &amp; Fund-Return Math</h2>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-label">Entry → Exit Ownership</div><div class="kpi-val">{fr.get('initial_ownership_pct', 0):.2f}% → {fr.get('exit_ownership_pct', 0):.2f}%</div></div>
+            <div class="kpi"><div class="kpi-label">Target MOIC ({cur}{fr.get('target_exit_m', 0):.0f}M Exit)</div><div class="kpi-val">{fr.get('moic', 0):.1f}x ({cur}{fr.get('exit_proceeds_m', 0):.1f}M)</div></div>
+            <div class="kpi"><div class="kpi-label">% of Fund Returned</div><div class="kpi-val">{fr.get('fund_returned_pct', 0):.1f}%</div></div>
+            <div class="kpi"><div class="kpi-label">1x Fund-Returner Exit</div><div class="kpi-val">{cur}{fr.get('exit_needed_for_fund_returner_m', 0):,.0f}M</div></div>
+          </div>
+        </div>"""
+
     questions_li = "".join(f"<li>{_esc(q)}</li>" for q in report.diligence_questions)
     grants_li = "".join(f"<li>{_esc(g)}</li>" for g in report.grant_fit)
     nl_vc_rows = ""
@@ -369,6 +397,7 @@ def render_html_memo(report: EvaluationReport) -> str:
   {f'<div class="section"><h2>Dutch &amp; EU Non-Dilutive Grant Stack</h2><ul>{grants_li}</ul></div>' if grants_li else ''}
 
   {f'<div class="section"><h2>Netherlands / Benelux Co-Investor Syndication Map</h2><table><thead><tr><th>Fund</th><th>Hub</th><th>Stage Focus</th><th>Mandate Fit</th></tr></thead><tbody>{nl_vc_rows}</tbody></table></div>' if nl_vc_rows else ''}
+  {fund_html}
 
   <div class="section">
     <h2>Top Founder Call Diligence Questions</h2>

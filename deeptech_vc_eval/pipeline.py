@@ -15,6 +15,7 @@ import urllib.error
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
+from .fund_math import simulate_fund_returns, suggest_deal_terms_for_startup
 from .gemini_ic import (
     DEFAULT_FAST_MODEL,
     DEFAULT_IC_MODEL,
@@ -290,6 +291,14 @@ def evaluate_startup(
         nl_grants = get_dutch_grant_stack(mandate.detected_sector, startup.stage)
         merged_grants = list(dict.fromkeys(llm_grants + nl_grants))[:7]
 
+        default_fund_ret = simulate_fund_returns(
+            suggest_deal_terms_for_startup(
+                stage=startup.stage,
+                trl=trl_val,
+                sector=mandate.detected_sector,
+            )
+        ).to_dict()
+
         return EvaluationReport(
             startup_name=startup.name,
             stage=startup.stage,
@@ -315,6 +324,7 @@ def evaluate_startup(
             competitors=competitors,
             capital_roadmap=capital_roadmap,
             dutch_vc_matches=nl_vc_matches,
+            fund_return=default_fund_ret,
             ic_debate=perspectives,
             grant_fit=merged_grants,
             diligence_questions=[str(q) for q in (synthesis.get("diligence_questions") or [])],
@@ -499,6 +509,14 @@ def _run_demo_pipeline(
         )
     ]
 
+    demo_fund_ret = simulate_fund_returns(
+        suggest_deal_terms_for_startup(
+            stage=startup.stage,
+            trl=4,
+            sector=mandate.detected_sector,
+        )
+    ).to_dict()
+
     return EvaluationReport(
         startup_name=startup.name,
         stage=startup.stage,
@@ -530,6 +548,7 @@ def _run_demo_pipeline(
         competitors=demo_competitors,
         capital_roadmap=demo_capital,
         dutch_vc_matches=demo_nl_vcs,
+        fund_return=demo_fund_ret,
         ic_debate=perspectives,
         grant_fit=get_dutch_grant_stack(mandate.detected_sector, startup.stage),
         diligence_questions=[

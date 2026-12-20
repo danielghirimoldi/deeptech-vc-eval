@@ -43,7 +43,7 @@ from deeptech_vc_eval.discovery import (
     get_demo_discovered_startups,
     scan_rss_feeds,
 )
-from deeptech_vc_eval.fund_math import DealTermsInput, simulate_fund_returns
+from deeptech_vc_eval.fund_math import DealTermsInput, simulate_fund_returns, suggest_deal_terms_for_startup
 from deeptech_vc_eval.models import EvaluationReport, StartupInput, TEAAssumptions
 from deeptech_vc_eval.pipeline import evaluate_startup, get_sample_startup
 from deeptech_vc_eval.report import render_html_memo, render_json_memo, render_markdown_memo
@@ -769,23 +769,30 @@ if active_view == "💰 Fund Math & Deal Terms":
 
     last_rep: Optional[EvaluationReport] = st.session_state.get("last_report")
     if last_rep:
-        st.info(
-            f"Modeling terms for **{last_rep.startup_name}** (`{last_rep.stage}`, TRL {last_rep.trl_estimate}/9, "
-            f"IC Score {last_rep.overall_score:.2f}/10)"
+        suggested = suggest_deal_terms_for_startup(
+            stage=last_rep.stage,
+            trl=last_rep.trl_estimate,
+            sector=last_rep.sector,
         )
+        st.info(
+            f"Auto-calibrated defaults for **{last_rep.startup_name}** (`{last_rep.stage}`, TRL {last_rep.trl_estimate}/9, "
+            f"`{last_rep.sector}`, IC Score {last_rep.overall_score:.2f}/10)"
+        )
+    else:
+        suggested = DealTermsInput()
 
     fm1, fm2, fm3 = st.columns(3)
     with fm1:
         currency = st.selectbox("Currency", options=["€", "$"], index=0)
-        fund_size_m = st.number_input(f"Fund Size ({currency}M)", min_value=5.0, max_value=1000.0, value=50.0, step=5.0)
-        check_size_k = st.number_input(f"Initial Check Size ({currency}K)", min_value=50.0, max_value=10000.0, value=500.0, step=50.0)
+        fund_size_m = st.number_input(f"Fund Size ({currency}M)", min_value=5.0, max_value=1000.0, value=float(suggested.fund_size_m), step=5.0)
+        check_size_k = st.number_input(f"Initial Check Size ({currency}K)", min_value=50.0, max_value=10000.0, value=float(suggested.check_size_k), step=50.0)
     with fm2:
-        post_cap_m = st.number_input(f"Post-Money Valuation / SAFE Cap ({currency}M)", min_value=1.0, max_value=100.0, value=6.0, step=0.5)
+        post_cap_m = st.number_input(f"Post-Money Valuation / SAFE Cap ({currency}M)", min_value=1.0, max_value=100.0, value=float(suggested.post_money_cap_m), step=0.5)
         future_dil = st.slider(
             "Expected Future Dilution to Exit (%)",
             min_value=15.0,
             max_value=80.0,
-            value=55.0,
+            value=float(suggested.future_dilution_pct),
             step=2.5,
             help="DeepTech hardware/energy typically sees 50-65% cumulative dilution from Pre-Seed to Exit.",
         )
@@ -794,11 +801,11 @@ if active_view == "💰 Fund Math & Deal Terms":
             "Dilution Saved via Non-Dilutive Grants (%)",
             min_value=0.0,
             max_value=25.0,
-            value=8.0,
+            value=float(suggested.grant_dilution_offset_pct),
             step=1.0,
             help="EIC Accelerator / Horizon / NSF SBIR grants reduce early equity burn.",
         )
-        target_exit_m = st.number_input(f"Target Exit Valuation ({currency}M)", min_value=20.0, max_value=5000.0, value=300.0, step=25.0)
+        target_exit_m = st.number_input(f"Target Exit Valuation ({currency}M)", min_value=20.0, max_value=5000.0, value=float(suggested.target_exit_m), step=25.0)
 
     f_res = simulate_fund_returns(
         DealTermsInput(
@@ -865,6 +872,16 @@ if active_view == "💰 Fund Math & Deal Terms":
     st.subheader("Partner Deal-Terms Sanity Check")
     for note in f_res.vc_notes:
         st.markdown(f"- {note}")
+
+    if last_rep:
+        st.divider()
+        if st.button(f"📎 Attach These Terms to {last_rep.startup_name}'s IC Memo", type="primary", use_container_width=True):
+            last_rep.fund_return = f_res.to_dict()
+            st.session_state["last_report"] = last_rep
+            st.success(
+                f"Attached custom Deal Terms ({f_res.moic:.1f}x MOIC, {currency}{f_res.exit_needed_for_fund_returner_m:,.0f}M Fund-Returner) "
+                f"to **{last_rep.startup_name}**'s Boardroom HTML & Markdown IC Memo!"
+            )
 
     st.stop()
 

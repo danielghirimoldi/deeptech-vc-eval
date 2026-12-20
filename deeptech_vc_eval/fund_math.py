@@ -65,6 +65,41 @@ class FundReturnResult:
         }
 
 
+def suggest_deal_terms_for_startup(
+    stage: str,
+    trl: int,
+    sector: str,
+    fund_size_m: float = 50.0,
+    currency: str = "€",
+) -> DealTermsInput:
+    """Return realistic Pre-Seed/Seed DeepTech benchmark deal terms based on stage, TRL & sector."""
+    is_seed = "seed" in (stage or "").lower() and "pre" not in (stage or "").lower()
+    is_hardware_heavy = (sector or "").lower() in {"electronic_engineering", "energy_engineering", "sustainability"}
+
+    if is_seed:
+        check_k = 1000.0
+        post_cap = 12.0 if trl >= 6 else 9.0
+        dilution = 48.0 if is_hardware_heavy else 42.0
+        grant_offset = 6.0 if is_hardware_heavy else 2.0
+        target_exit = 400.0
+    else:
+        check_k = 500.0
+        post_cap = 6.0 if trl >= 4 else 4.5
+        dilution = 60.0 if is_hardware_heavy else 52.0
+        grant_offset = 10.0 if is_hardware_heavy else 4.0
+        target_exit = 300.0
+
+    return DealTermsInput(
+        fund_size_m=fund_size_m,
+        check_size_k=check_k,
+        post_money_cap_m=post_cap,
+        future_dilution_pct=dilution,
+        grant_dilution_offset_pct=grant_offset,
+        target_exit_m=target_exit,
+        currency=currency,
+    )
+
+
 def simulate_fund_returns(terms: DealTermsInput) -> FundReturnResult:
     """Calculate ownership, dilution, MOIC, and Fund-Returner exit thresholds."""
     fund_m = max(1.0, float(terms.fund_size_m))
