@@ -262,6 +262,7 @@ class EvaluationReport:
     capital_roadmap: Optional[CapitalRoadmap] = None
     dutch_vc_matches: List[Dict[str, Any]] = field(default_factory=list)
     fund_return: Optional[Dict[str, Any]] = None
+    bom_summary: Optional[Dict[str, Any]] = None
     ic_debate: List[ICAgentPerspective] = field(default_factory=list)
     grant_fit: List[str] = field(default_factory=list)
     diligence_questions: List[str] = field(default_factory=list)
@@ -294,6 +295,7 @@ class EvaluationReport:
             "capital_roadmap": self.capital_roadmap.to_dict() if self.capital_roadmap else None,
             "dutch_vc_matches": self.dutch_vc_matches,
             "fund_return": self.fund_return,
+            "bom_summary": self.bom_summary,
             "ic_debate": [p.to_dict() for p in self.ic_debate],
             "grant_fit": self.grant_fit,
             "diligence_questions": self.diligence_questions,

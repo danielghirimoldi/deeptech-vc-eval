@@ -7,12 +7,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from deeptech_vc_eval.bom_parser import parse_bom_csv
 from deeptech_vc_eval.discovery import (
     get_demo_discovered_startups,
     parse_cordis_json,
     parse_rss_xml,
     parse_sbir_awards,
 )
+from deeptech_vc_eval.emails import generate_founder_emails
 from deeptech_vc_eval.fund_math import DealTermsInput, simulate_fund_returns
 from deeptech_vc_eval.gemini_ic import build_weighted_scorecard
 from deeptech_vc_eval.mandate import check_mandate
@@ -394,6 +396,43 @@ class TestInstitutionalUpgrades(unittest.TestCase):
         self.assertIn("WBSO", joined)
         self.assertIn("NWO Take-off", joined)
         self.assertIn("ROM Utrecht", joined)
+
+    def test_bom_csv_parser_and_founder_emails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bom_path = Path(tmpdir) / "inverter_bom.csv"
+            bom_path.write_text(
+                "Component,Qty,Unit Cost,Supplier\n"
+                "SiC MOSFET Module,2,45.00,Infineon\n"
+                "Gate Driver IC,2,8.50,TI\n"
+                "Aluminum Enclosure,1,18.00,LocalCNC\n",
+                encoding="utf-8",
+            )
+            parsed = parse_bom_csv(str(bom_path))
+            self.assertIsNotNone(parsed)
+            # 2*45 + 2*8.5 + 1*18 = 90 + 17 + 18 = 125.0
+            self.assertAlmostEqual(parsed.total_bom_cost, 125.0, places=2)
+            self.assertEqual(parsed.top_drivers[0].name, "SiC MOSFET Module")
+            self.assertTrue(len(parsed.concentration_warnings) >= 1)
+
+            rep = evaluate_startup(
+                StartupInput(
+                    name="SiC TestCo",
+                    stage="pre-seed",
+                    sector_hint="electronic_engineering",
+                    summary="Compact SiC inverter.",
+                    document_paths=[str(bom_path)],
+                ),
+                tea_iterations=500,
+                demo_mode=True,
+                offline_prior_art=True,
+            )
+            self.assertIsNotNone(rep.bom_summary)
+            self.assertEqual(rep.tea_provenance, "VERIFIED_USER_OR_DOC")
+
+            emails = generate_founder_emails(rep, fund_name="Test DeepTech VC")
+            self.assertIn("SiC TestCo", emails["cold_outreach"])
+            self.assertIn("SiC TestCo", emails["data_room_request"])
+            self.assertIn("SiC TestCo", emails["constructive_pass"])
 
 
 if __name__ == "__main__":

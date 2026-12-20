@@ -44,6 +44,7 @@ from deeptech_vc_eval.discovery import (
     get_demo_discovered_startups,
     scan_rss_feeds,
 )
+from deeptech_vc_eval.emails import generate_founder_emails
 from deeptech_vc_eval.fund_math import DealTermsInput, simulate_fund_returns, suggest_deal_terms_for_startup
 from deeptech_vc_eval.models import EvaluationReport, StartupInput, TEAAssumptions
 from deeptech_vc_eval.pipeline import evaluate_startup, get_sample_startup
@@ -1241,6 +1242,26 @@ if report:
                     "cost inputs were estimated from the startup summary. Upload a BOM CSV or pitch deck for audit-grade precision."
                 )
             _render_tea_charts(report)
+            if report.bom_summary:
+                bs = report.bom_summary
+                st.subheader(f"🧾 Parsed BOM Breakdown (`{bs['source_file']}` — Total: `{bs['total_bom_cost']}`)")
+                st.dataframe(
+                    [
+                        {
+                            "Component": c["name"],
+                            "Qty": c["quantity"],
+                            "Unit Cost": c["unit_cost"],
+                            "Line Total": c["line_total"],
+                            "BOM Share %": f"{c['share_pct']:.1f}%",
+                            "Supplier": c.get("supplier", ""),
+                        }
+                        for c in (bs.get("top_drivers") or [])
+                    ],
+                    use_container_width=True,
+                    hide_index=True,
+                )
+                for w in (bs.get("concentration_warnings") or []):
+                    st.warning(w)
             for note in report.tea_result.notes:
                 st.markdown(f"- {note}")
         else:
@@ -1329,4 +1350,15 @@ if report:
             use_container_width=True,
         )
         st.caption("Tip: Open the downloaded `.html` file in Safari/Chrome and press `Cmd + P → Save as PDF` for a crisp boardroom PDF.")
+
+        with st.expander("✉️ 1-Click Founder Emails (Cold Outreach · Data-Room Request · Constructive Pass)", expanded=False):
+            emails = generate_founder_emails(report, fund_name=fund_thesis.fund_name)
+            em_tab1, em_tab2, em_tab3 = st.tabs(["📩 Cold Outreach", "📂 Data-Room Request", "🤝 Constructive Pass"])
+            with em_tab1:
+                st.code(emails["cold_outreach"], language="text")
+            with em_tab2:
+                st.code(emails["data_room_request"], language="text")
+            with em_tab3:
+                st.code(emails["constructive_pass"], language="text")
+
         st.markdown(md_memo)

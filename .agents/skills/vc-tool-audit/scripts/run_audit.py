@@ -172,7 +172,7 @@ def check_security_and_hygiene(summary: AuditSummary) -> None:
     leaks = []
     personal_hits = []
     for f in tracked_files:
-        if not f.exists() or not f.is_file():
+        if not f.exists() or not f.is_file() or f.resolve() == Path(__file__).resolve():
             continue
         text = f.read_text(encoding="utf-8", errors="ignore")
         for pat, label in secret_patterns:
@@ -229,8 +229,46 @@ def check_vc_calibration_and_math(summary: AuditSummary) -> None:
     from deeptech_vc_eval.pipeline import evaluate_startup, get_sample_startup
     from deeptech_vc_eval.tea_engine import run_tea_monte_carlo
 
-    # 1. Strong case vs Impossible Physics case vs FinTech vs Series B
+    # 1. 5-Archetype Calibration Benchmark:
+    #    (A) Strong SiC Hardware, (B) Energy LCOE Grid Play, (C) High-Green-Premium DAC,
+    #    (D) Impossible Physics Red-Flag, (E) Out-of-Mandate FinTech + Series B
     strong = evaluate_startup(get_sample_startup(), tea_iterations=1000, demo_mode=True, offline_prior_art=True)
+    lcoe_play = evaluate_startup(
+        StartupInput(
+            name="NorthSea Thermal Grid",
+            stage="seed",
+            sector_hint="energy_engineering",
+            summary="Modular geothermal & heat storage plant targeting utility LCOE below $60/MWh.",
+            tea_assumptions=TEAAssumptions(
+                mode="lcoe",
+                capex_per_kw=1100.0,
+                capacity_factor=0.55,
+                incumbent_lcoe_mwh=65.0,
+            ),
+        ),
+        tea_iterations=1000,
+        demo_mode=True,
+        offline_prior_art=True,
+    )
+    high_gp_dac = evaluate_startup(
+        StartupInput(
+            name="AeroSorb DAC",
+            stage="pre-seed",
+            sector_hint="sustainability",
+            summary="Solid sorbent Direct Air Capture module targeting $110/tCO2 capture cost.",
+            claimed_metrics={"dac_energy_gj_per_tco2": 3.0, "dac_cost_usd_per_tco2": 110.0},
+            tea_assumptions=TEAAssumptions(
+                mode="unit_cost",
+                unit_label="$/tCO2",
+                bom_cost=420.0,
+                manufacturing_overhead=90.0,
+                incumbent_benchmark_cost=180.0,
+            ),
+        ),
+        tea_iterations=1000,
+        demo_mode=True,
+        offline_prior_art=True,
+    )
     bad_physics_in = StartupInput(
         name="PerpetuaSolar H2",
         stage="pre-seed",
@@ -257,13 +295,25 @@ def check_vc_calibration_and_math(summary: AuditSummary) -> None:
 
     spread = round(strong.overall_score - bad_physics.overall_score, 2)
     crit_flags = [f for f in bad_physics.physics_flags if f.severity == "CRITICAL_PHYSICS_VIOLATION"]
-    if len(crit_flags) == 2 and bad_physics.verdict == "PASS" and spread >= 1.0:
+    dac_flags = [f for f in high_gp_dac.physics_flags if f.severity == "AMBITIOUS_VERIFY"]
+    ordering_ok = (
+        strong.overall_score > high_gp_dac.overall_score > bad_physics.overall_score
+        and lcoe_play.tea_result is not None
+        and lcoe_play.tea_result.unit_label == "$/MWh"
+        and len(dac_flags) == 2
+    )
+    if len(crit_flags) == 2 and bad_physics.verdict == "PASS" and spread >= 2.0 and ordering_ok:
         summary.add(
             AuditFinding(
                 pillar="3. VC Calibration",
                 status="PASS",
-                title=f"Physics red-flag guardrail & score separation working (delta = {spread:+.2f})",
-                detail=f"Strong={strong.overall_score}/10 ({strong.verdict}) vs Impossible Physics={bad_physics.overall_score}/10 ({bad_physics.verdict}).",
+                title=f"5-Archetype Calibration Benchmark passed (spread = {spread:+.2f})",
+                detail=(
+                    f"Strong SiC={strong.overall_score}/10 ({strong.verdict}) > "
+                    f"High-GP DAC={high_gp_dac.overall_score}/10 (2 verify flags) > "
+                    f"Impossible Physics={bad_physics.overall_score}/10 ({bad_physics.verdict}); "
+                    f"LCOE P50={lcoe_play.tea_result.p50_cost} $/MWh."
+                ),
             )
         )
     else:
@@ -271,9 +321,12 @@ def check_vc_calibration_and_math(summary: AuditSummary) -> None:
             AuditFinding(
                 pillar="3. VC Calibration",
                 status="FAIL",
-                title="Physics guardrail or score spread underperforming",
-                detail=f"Critical flags={len(crit_flags)}, verdict={bad_physics.verdict}, spread={spread}.",
-                recommendation="Tighten score penalty for CRITICAL_PHYSICS_VIOLATION in pipeline.py and gemini_ic.py.",
+                title="5-Archetype Calibration Benchmark failed ordering or guardrail",
+                detail=(
+                    f"Strong={strong.overall_score}, DAC={high_gp_dac.overall_score}, "
+                    f"BadPhysics={bad_physics.overall_score} (crit={len(crit_flags)}, verdict={bad_physics.verdict})."
+                ),
+                recommendation="Tighten score weights or physics guardrails in pipeline.py.",
             )
         )
 

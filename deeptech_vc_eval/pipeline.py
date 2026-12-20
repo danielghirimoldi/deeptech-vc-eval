@@ -15,6 +15,7 @@ import urllib.error
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
+from .bom_parser import find_first_bom
 from .fund_math import simulate_fund_returns, suggest_deal_terms_for_startup
 from .gemini_ic import (
     DEFAULT_FAST_MODEL,
@@ -227,11 +228,20 @@ def evaluate_startup(
         merged_metrics.update(startup.claimed_metrics)
         physics_flags = run_physics_checks(merged_metrics)
 
-        # 3. Deterministic TEA + Monte Carlo Simulation
+        # 3. Deterministic TEA + Monte Carlo Simulation (auto-populated if BOM CSV uploaded)
+        bom_summary = find_first_bom(startup.document_paths)
         tea_assumptions = build_tea_assumptions_from_extraction(
             extracted, user_override=startup.tea_assumptions
         )
+        if bom_summary and startup.tea_assumptions is None and tea_assumptions.mode == "unit_cost":
+            tea_assumptions.bom_cost = bom_summary.total_bom_cost
         tea_result = run_tea_monte_carlo(tea_assumptions, iterations=tea_iterations)
+        if bom_summary:
+            tea_result.notes.insert(
+                0,
+                f"Verified BOM parsed from '{bom_summary.source_file}' ({bom_summary.line_items_count} line items, total {bom_summary.total_bom_cost:.2f}).",
+            )
+            tea_result.notes.extend(bom_summary.concentration_warnings)
 
         # 4. Live OpenAlex Prior-Art & Founder Pedigree Lookup
         queries = list(extracted.get("prior_art_queries") or [])
@@ -289,7 +299,7 @@ def evaluate_startup(
             has_documents=bool(startup.document_paths),
             has_website_text=bool(website_text),
             has_manual_metrics=bool(startup.claimed_metrics),
-            has_manual_tea=startup.tea_assumptions is not None,
+            has_manual_tea=(startup.tea_assumptions is not None or bom_summary is not None),
             has_prior_art=bool(prior_art.papers or prior_art.founders),
             is_live_gemini=True,
         )
@@ -343,6 +353,7 @@ def evaluate_startup(
             capital_roadmap=capital_roadmap,
             dutch_vc_matches=nl_vc_matches,
             fund_return=default_fund_ret,
+            bom_summary=bom_summary.to_dict() if bom_summary else None,
             ic_debate=perspectives,
             grant_fit=merged_grants,
             diligence_questions=[str(q) for q in (synthesis.get("diligence_questions") or [])],
@@ -383,8 +394,17 @@ def _run_demo_pipeline(
         )
 
     physics_flags = run_physics_checks(startup.claimed_metrics)
+    bom_summary = find_first_bom(startup.document_paths)
     tea_assumptions = startup.tea_assumptions or TEAAssumptions()
+    if bom_summary and startup.tea_assumptions is None and tea_assumptions.mode == "unit_cost":
+        tea_assumptions.bom_cost = bom_summary.total_bom_cost
     tea_result = run_tea_monte_carlo(tea_assumptions, iterations=tea_iterations)
+    if bom_summary:
+        tea_result.notes.insert(
+            0,
+            f"Verified BOM parsed from '{bom_summary.source_file}' ({bom_summary.line_items_count} line items, total {bom_summary.total_bom_cost:.2f}).",
+        )
+        tea_result.notes.extend(bom_summary.concentration_warnings)
     prior_art = search_prior_art(
         queries=[startup.summary[:80] or f"{startup.sector_hint} hardware"],
         founders=startup.founders,
@@ -515,7 +535,7 @@ def _run_demo_pipeline(
         has_documents=bool(startup.document_paths),
         has_website_text=False,
         has_manual_metrics=bool(startup.claimed_metrics),
-        has_manual_tea=startup.tea_assumptions is not None,
+        has_manual_tea=(startup.tea_assumptions is not None or bom_summary is not None),
         has_prior_art=bool(prior_art.papers or prior_art.founders),
         is_live_gemini=False,
     )
@@ -570,6 +590,7 @@ def _run_demo_pipeline(
         capital_roadmap=demo_capital,
         dutch_vc_matches=demo_nl_vcs,
         fund_return=demo_fund_ret,
+        bom_summary=bom_summary.to_dict() if bom_summary else None,
         ic_debate=perspectives,
         grant_fit=get_dutch_grant_stack(mandate.detected_sector, startup.stage),
         diligence_questions=[
