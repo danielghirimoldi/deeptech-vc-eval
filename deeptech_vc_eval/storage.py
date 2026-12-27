@@ -28,8 +28,11 @@ PIPELINE_STATUSES = [
 
 
 def _connect(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
-    conn = sqlite3.connect(str(db_path))
+    conn = sqlite3.connect(str(db_path), timeout=30.0)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA synchronous=NORMAL;")
+    conn.execute("PRAGMA busy_timeout=5000;")
     conn.execute(
         """
         CREATE TABLE IF NOT EXISTS deals (
@@ -159,3 +162,45 @@ def delete_deal(deal_id: int, db_path: Path = DEFAULT_DB_PATH) -> None:
     with _connect(db_path) as conn:
         conn.execute("DELETE FROM deals WHERE id = ?", (deal_id,))
         conn.commit()
+
+
+def deal_exists(startup_name: str, db_path: Path = DEFAULT_DB_PATH) -> bool:
+    """Check case-insensitively whether a startup has already been evaluated."""
+    with _connect(db_path) as conn:
+        row = conn.execute(
+            "SELECT 1 FROM deals WHERE LOWER(TRIM(startup_name)) = LOWER(TRIM(?)) LIMIT 1",
+            (startup_name,),
+        ).fetchone()
+    return row is not None
+
+
+def export_sanitized_deals(
+    db_path: Path = DEFAULT_DB_PATH,
+    limit: int = 50,
+) -> List[Dict[str, Any]]:
+    """Export public, sanitized deal summaries (strips partner_notes & private docs)."""
+    with _connect(db_path) as conn:
+        rows = conn.execute(
+            """
+            SELECT startup_name, stage, sector, verdict, overall_score, trl_estimate,
+                   science_risk, engineering_risk, commercial_risk, parity_prob,
+                   evaluated_at_utc, report_json
+            FROM deals
+            ORDER BY overall_score DESC, id DESC
+            LIMIT ?
+            """,
+            (limit,),
+        ).fetchall()
+
+    sanitized: List[Dict[str, Any]] = []
+    for row in rows:
+        rec = dict(row)
+        summary = ""
+        try:
+            rep = json.loads(rec.pop("report_json", "{}"))
+            summary = str(rep.get("executive_summary") or rep.get("summary") or "")[:400]
+        except Exception:
+            rec.pop("report_json", None)
+        rec["summary"] = summary
+        sanitized.append(rec)
+    return sanitized

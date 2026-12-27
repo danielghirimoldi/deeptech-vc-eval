@@ -3,6 +3,9 @@
 __pycache__/
 *.pyc
 dealflow.db
+dealflow.db-wal
+dealflow.db-shm
+vc_jobs_seen.json
 fund_thesis.json
 cv/
 .DS_Store

@@ -11,6 +11,7 @@ Run locally:
 
 from __future__ import annotations
 
+import json
 import os
 import tempfile
 import urllib.parse
@@ -616,6 +617,53 @@ if active_view == "📊 Deal Pipeline & Compare":
             "Download your Boardroom HTML/JSON IC Memos or run locally for permanent SQLite persistence."
         )
     deals = list_deals()
+    public_snap_path = Path(__file__).resolve().parent / "data" / "public_demo_deals.json"
+    if not deals and public_snap_path.is_file():
+        try:
+            snap = json.loads(public_snap_path.read_text(encoding="utf-8"))
+            snap_deals = snap.get("deals") or []
+            if snap_deals:
+                st.success(
+                    f"📡 **Live Automated Pre-Seed Radar & Timestamped Track Record** — "
+                    f"Synced daily from private DeepTech sourcing engine (`{snap.get('updated_at_utc', 'recent')}`)."
+                )
+                p1, p2, p3 = st.columns(3)
+                p1.metric("Tracked Pre-Seed/Seed Deals", len(snap_deals))
+                p2.metric(
+                    "Deep DD / Strong Invest",
+                    sum(1 for d in snap_deals if d.get("verdict") in {"STRONG_INVEST", "DEEP_DILIGENCE"}),
+                )
+                avg_s = sum(float(d.get("overall_score") or 0) for d in snap_deals) / len(snap_deals)
+                p3.metric("Avg Weighted Score", f"{avg_s:.2f} / 10")
+                st.dataframe(
+                    [
+                        {
+                            "Startup": d.get("startup_name"),
+                            "Stage": d.get("stage"),
+                            "Sector": d.get("sector"),
+                            "Verdict": d.get("verdict"),
+                            "Score": d.get("overall_score"),
+                            "TRL": d.get("trl_estimate"),
+                            "Parity %": f"{float(d['parity_prob'])*100:.0f}%" if d.get("parity_prob") is not None else "n/a",
+                            "Timestamp (UTC)": d.get("evaluated_at_utc"),
+                        }
+                        for d in snap_deals
+                    ],
+                    use_container_width=True,
+                    hide_index=True,
+                )
+                with st.expander("📝 Executive Summaries (Sanitized Public Track Record)", expanded=False):
+                    for d in snap_deals[:10]:
+                        st.markdown(
+                            f"**{d.get('startup_name')}** — `{d.get('verdict')}` "
+                            f"(`{d.get('overall_score')}/10`, TRL {d.get('trl_estimate')}, `{d.get('evaluated_at_utc')}`)\n\n"
+                            f"{d.get('summary') or ''}"
+                        )
+                        st.divider()
+                st.stop()
+        except Exception:
+            pass
+
     if not deals:
         st.info("No startups saved yet. Run an evaluation in **⚡ Evaluate Startup** and it will be saved here automatically.")
         st.stop()

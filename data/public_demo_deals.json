@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-27 18:17:43 UTC",
-  "count": 5,
+  "updated_at_utc": "2026-12-27 20:28:11 UTC",
+  "count": 1,
   "note": "Sanitized public demo snapshot (partner notes, private files, and credentials excluded).",
   "deals": [
     {
@@ -16,62 +16,6 @@
       "parity_prob": 0.9717,
       "evaluated_at_utc": "2026-12-27 18:17:27 UTC",
       "summary": "As a Pre-Seed DeepTech investor in the Benelux region, we evaluate this Delft University of Technology spinout targeting fast-charging hard carbon anodes for batteries. While the techno-economic analysis models an attractive P50 unit cost of $58.25/kWh and a high probability of undercutting incumbents, the startup currently sits at TRL 4 with zero energy density, cycle life, or BOM breakdown data."
-    },
-    {
-      "startup_name": "Microsoft (Netherlands) \u2014 A generative model for inorganic materials d...",
-      "stage": "pre-seed",
-      "sector": "electronic_engineering",
-      "verdict": "WATCHLIST",
-      "overall_score": 6.26,
-      "trl_estimate": 4,
-      "science_risk": "MEDIUM",
-      "engineering_risk": "HIGH",
-      "commercial_risk": "HIGH",
-      "parity_prob": 0.98,
-      "evaluated_at_utc": "2026-12-27 18:16:08 UTC",
-      "summary": "Microsoft Netherlands' spin-out initiative presents a compelling generative machine learning model for inorganic materials discovery at TRL 4, boasting elite founding researchers and a modeled P50 unit cost of $107.74/unit that undercuts incumbent benchmarks ($180.00/unit) with a zero Green Premium. However, the complete absence of experimental wet-lab synthesis validation, unquantified crystal st"
-    },
-    {
-      "startup_name": "QuSoft \u2014 Challenges and opportunities in quantum opti...",
-      "stage": "pre-seed",
-      "sector": "general_tech",
-      "verdict": "WATCHLIST",
-      "overall_score": 6.17,
-      "trl_estimate": 4,
-      "science_risk": "HIGH",
-      "engineering_risk": "HIGH",
-      "commercial_risk": "HIGH",
-      "parity_prob": 1.0,
-      "evaluated_at_utc": "2026-12-27 18:17:09 UTC",
-      "summary": "QuSoft presents an intriguing Pre-Seed Dutch lab breakthrough originating from top-tier academic expertise (including Andris Ambainis and Amira Abbas) focusing on quantum optics and optimization for energy systems. While the theoretical techno-economics show an attractive zero Green Premium profile against legacy grid solvers, the startup currently suffers from fatal missing data including zero ha"
-    },
-    {
-      "startup_name": "Dutch Research Hub \u2014 The Atacama Cosmology Telescope: DR6 constra...",
-      "stage": "pre-seed",
-      "sector": "general_tech",
-      "verdict": "PASS",
-      "overall_score": 5.25,
-      "trl_estimate": 4,
-      "science_risk": "MEDIUM",
-      "engineering_risk": "HIGH",
-      "commercial_risk": "HIGH",
-      "parity_prob": 0.6463,
-      "evaluated_at_utc": "2026-12-27 18:16:28 UTC",
-      "summary": "The startup attempts to translate world-class academic cosmology (Atacama Cosmology Telescope DR6 data) into an energy engineering and techno-economic venture, creating a severe strategic mismatch. While the founding team features elite scientific pedigree (h-index of 98), the business model lacks hardware manufacturing pathways, customer pull, or proprietary defensibility against national lab meg"
-    },
-    {
-      "startup_name": "Microsoft (Netherlands) \u2014 Structure-based drug design with equivariant...",
-      "stage": "pre-seed",
-      "sector": "electronic_engineering",
-      "verdict": "PASS",
-      "overall_score": 4.8,
-      "trl_estimate": 4,
-      "science_risk": "MEDIUM",
-      "engineering_risk": "HIGH",
-      "commercial_risk": "HIGH",
-      "parity_prob": 0.0,
-      "evaluated_at_utc": "2026-12-27 18:16:52 UTC",
-      "summary": "As Managing Partner, I evaluate this spinout opportunity stemming from Microsoft Research in the Netherlands focusing on SE(3)-equivariant diffusion models for structure-based drug design. While the foundational computer science and physics-informed modeling are theoretically intriguing, the startup currently sits at an unvalidated TRL 4 with zero experimental wet-lab data, missing pitch materials"
     }
   ]
 }
