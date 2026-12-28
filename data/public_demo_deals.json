@@ -1,8 +1,36 @@
 {
-  "updated_at_utc": "2026-12-27 20:28:11 UTC",
-  "count": 1,
+  "updated_at_utc": "2026-12-28 06:02:08 UTC",
+  "count": 6,
   "note": "Sanitized public demo snapshot (partner notes, private files, and credentials excluded).",
   "deals": [
+    {
+      "startup_name": "UltraMend Inc",
+      "stage": "pre-seed",
+      "sector": "electronic_engineering",
+      "verdict": "DEEP_DILIGENCE",
+      "overall_score": 7.17,
+      "trl_estimate": 4,
+      "science_risk": "LOW",
+      "engineering_risk": "MEDIUM",
+      "commercial_risk": "MEDIUM",
+      "parity_prob": 0.98,
+      "evaluated_at_utc": "2026-12-28 06:01:35 UTC",
+      "summary": "[DEMO MODE \u2014 Quantitative engines ran live] UltraMend Inc fits our Pre-Seed/Seed electronic_engineering thesis with an estimated TRL 4. Monte Carlo TEA (3,000 runs) yields a P50 cost of 107.74 $/unit vs. incumbent 180.0 $/unit (98.0% parity probability). Recommend technical deep dive focused on certified test curves, BOM lock-in, Dutch/EU netcongestie deployment fit, and CE/UL timeline."
+    },
+    {
+      "startup_name": "Institute for Atomic and Molecular Physics \u2014 Roadmap for Optical Metasurfaces",
+      "stage": "pre-seed",
+      "sector": "electronic_engineering",
+      "verdict": "DEEP_DILIGENCE",
+      "overall_score": 7.04,
+      "trl_estimate": 4,
+      "science_risk": "LOW",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": 1.0,
+      "evaluated_at_utc": "2026-12-28 06:01:52 UTC",
+      "summary": "The Institute for Atomic and Molecular Physics metasurface roadmap presents an extraordinary scientific pedigree, highlighted by co-founders like Mark L. Brongersma (h-index 108) and Arseniy I. Kuznetsov (h-index 61). At TRL 4, the core technology leverages Mie-resonances in dielectric nanostructures to deliver a compelling P50 unit cost of $33.67 against a $120.00 incumbent benchmark (zero Green "
+    },
     {
       "startup_name": "Delft University of Technology \u2014 Origin of fast charging in hard carbon anode...",
       "stage": "pre-seed",
@@ -16,6 +44,48 @@
       "parity_prob": 0.9717,
       "evaluated_at_utc": "2026-12-27 18:17:27 UTC",
       "summary": "As a Pre-Seed DeepTech investor in the Benelux region, we evaluate this Delft University of Technology spinout targeting fast-charging hard carbon anodes for batteries. While the techno-economic analysis models an attractive P50 unit cost of $58.25/kWh and a high probability of undercutting incumbents, the startup currently sits at TRL 4 with zero energy density, cycle life, or BOM breakdown data."
+    },
+    {
+      "startup_name": "Haptych Corp.",
+      "stage": "pre-seed",
+      "sector": "electronic_engineering",
+      "verdict": "WATCHLIST",
+      "overall_score": 5.94,
+      "trl_estimate": 3,
+      "science_risk": "MEDIUM",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": 1.0,
+      "evaluated_at_utc": "2026-12-28 06:01:05 UTC",
+      "summary": "Haptych Corp. presents an intriguing academic spinout opportunity focusing on large-area refreshable tactile displays, led by experienced researcher Jess Hartcher-O'Brien (h-index 19 from CNRS). While the Monte Carlo TEA models a promising P50 cost of $165.72/unit against a $500 incumbent benchmark, the company sits squarely at TRL 3 with critical missing data on actuator density, power consumptio"
+    },
+    {
+      "startup_name": "SpaceX-inspired heat pump startup",
+      "stage": "pre-seed",
+      "sector": "energy_engineering",
+      "verdict": "OUT_OF_MANDATE",
+      "overall_score": 0.0,
+      "trl_estimate": 7,
+      "science_risk": "HIGH",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": null,
+      "evaluated_at_utc": "2026-12-28 06:01:50 UTC",
+      "summary": "Automatic Pass (Out of Mandate): Stage 'series-a+' is outside target Pre-Seed/Seed mandate.; Sector aligned with target vertical: 'energy_engineering'. Skipping full Investment Committee deep dive to conserve partner time and compute."
+    },
+    {
+      "startup_name": "Shine Fusion",
+      "stage": "pre-seed",
+      "sector": "energy_engineering",
+      "verdict": "OUT_OF_MANDATE",
+      "overall_score": 0.0,
+      "trl_estimate": 7,
+      "science_risk": "HIGH",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": null,
+      "evaluated_at_utc": "2026-12-28 06:01:46 UTC",
+      "summary": "Automatic Pass (Out of Mandate): Stage 'series-a+' is outside target Pre-Seed/Seed mandate.; Sector aligned with target vertical: 'energy_engineering'. Skipping full Investment Committee deep dive to conserve partner time and compute."
     }
   ]
 }
