@@ -1,8 +1,36 @@
 {
-  "updated_at_utc": "2026-12-28 06:02:08 UTC",
-  "count": 6,
+  "updated_at_utc": "2026-12-29 06:01:59 UTC",
+  "count": 11,
   "note": "Sanitized public demo snapshot (partner notes, private files, and credentials excluded).",
   "deals": [
+    {
+      "startup_name": "Oslo-based SomebodyMakeIt",
+      "stage": "pre-seed",
+      "sector": "general_tech",
+      "verdict": "DEEP_DILIGENCE",
+      "overall_score": 7.17,
+      "trl_estimate": 4,
+      "science_risk": "LOW",
+      "engineering_risk": "MEDIUM",
+      "commercial_risk": "MEDIUM",
+      "parity_prob": 0.98,
+      "evaluated_at_utc": "2026-12-29 06:01:56 UTC",
+      "summary": "[DEMO MODE \u2014 Quantitative engines ran live] Oslo-based SomebodyMakeIt fits our Pre-Seed/Seed general_tech thesis with an estimated TRL 4. Monte Carlo TEA (3,000 runs) yields a P50 cost of 107.74 $/unit vs. incumbent 180.0 $/unit (98.0% parity probability). Recommend technical deep dive focused on certified test curves, BOM lock-in, Dutch/EU netcongestie deployment fit, and CE/UL timeline."
+    },
+    {
+      "startup_name": "Supernovas - Afterwind",
+      "stage": "pre-seed",
+      "sector": "general_tech",
+      "verdict": "DEEP_DILIGENCE",
+      "overall_score": 7.17,
+      "trl_estimate": 4,
+      "science_risk": "LOW",
+      "engineering_risk": "MEDIUM",
+      "commercial_risk": "MEDIUM",
+      "parity_prob": 0.98,
+      "evaluated_at_utc": "2026-12-29 06:01:11 UTC",
+      "summary": "[DEMO MODE \u2014 Quantitative engines ran live] Supernovas - Afterwind fits our Pre-Seed/Seed general_tech thesis with an estimated TRL 4. Monte Carlo TEA (3,000 runs) yields a P50 cost of 107.74 $/unit vs. incumbent 180.0 $/unit (98.0% parity probability). Recommend technical deep dive focused on certified test curves, BOM lock-in, Dutch/EU netcongestie deployment fit, and CE/UL timeline."
+    },
     {
       "startup_name": "UltraMend Inc",
       "stage": "pre-seed",
@@ -58,6 +86,48 @@
       "parity_prob": 1.0,
       "evaluated_at_utc": "2026-12-28 06:01:05 UTC",
       "summary": "Haptych Corp. presents an intriguing academic spinout opportunity focusing on large-area refreshable tactile displays, led by experienced researcher Jess Hartcher-O'Brien (h-index 19 from CNRS). While the Monte Carlo TEA models a promising P50 cost of $165.72/unit against a $500 incumbent benchmark, the company sits squarely at TRL 3 with critical missing data on actuator density, power consumptio"
+    },
+    {
+      "startup_name": "Leiden University \u2014 Explainable Artificial Intelligence (XAI) 2....",
+      "stage": "pre-seed",
+      "sector": "general_tech",
+      "verdict": "WATCHLIST",
+      "overall_score": 5.91,
+      "trl_estimate": 4,
+      "science_risk": "MEDIUM",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": 0.98,
+      "evaluated_at_utc": "2026-12-29 06:00:21 UTC",
+      "summary": "This Leiden University spinout proposition introduces an Explainable Artificial Intelligence (XAI 2.0) framework targeting complex technical systems and energy engineering. While the TEA Monte Carlo model indicates an attractive P50 unit cost of $107.74 undercutting incumbent benchmarks ($180.00) with zero green premium, the startup sits squarely at TRL 4 with zero hardware performance metrics, mi"
+    },
+    {
+      "startup_name": "Malm\u00f6-based Crowdster",
+      "stage": "pre-seed",
+      "sector": "general_tech",
+      "verdict": "PASS",
+      "overall_score": 4.85,
+      "trl_estimate": 7,
+      "science_risk": "LOW",
+      "engineering_risk": "MEDIUM",
+      "commercial_risk": "HIGH",
+      "parity_prob": 0.98,
+      "evaluated_at_utc": "2026-12-29 06:01:21 UTC",
+      "summary": "Crowdster operates a digital real estate crowdlending platform (Crowdster.eu) focused on cross-border capital aggregation and developer matchmaking, having recently raised \u20ac1.68 million in pre-seed funding. While the techno-economic simulation shows attractive unit economics, the provided TEA model is fundamentally mismatched, incorrectly applying physical manufacturing BOM costs and Wright's Law "
+    },
+    {
+      "startup_name": "Bionic hand developer BionIT Labs",
+      "stage": "pre-seed",
+      "sector": "general_tech",
+      "verdict": "OUT_OF_MANDATE",
+      "overall_score": 0.0,
+      "trl_estimate": 7,
+      "science_risk": "HIGH",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": null,
+      "evaluated_at_utc": "2026-12-29 06:01:57 UTC",
+      "summary": "Automatic Pass (Out of Mandate): Stage 'series-a+' is outside target Pre-Seed/Seed mandate.; Sector aligned with target vertical: 'general_tech'. Skipping full Investment Committee deep dive to conserve partner time and compute."
     },
     {
       "startup_name": "SpaceX-inspired heat pump startup",
