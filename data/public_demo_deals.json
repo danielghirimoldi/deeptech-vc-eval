@@ -1,8 +1,36 @@
 {
-  "updated_at_utc": "2026-12-31 06:03:07 UTC",
-  "count": 21,
+  "updated_at_utc": "2027-01-01 06:02:12 UTC",
+  "count": 26,
   "note": "Sanitized public demo snapshot (partner notes, private files, and credentials excluded).",
   "deals": [
+    {
+      "startup_name": "Barcelona-based Vocals",
+      "stage": "pre-seed",
+      "sector": "general_tech",
+      "verdict": "DEEP_DILIGENCE",
+      "overall_score": 7.17,
+      "trl_estimate": 4,
+      "science_risk": "LOW",
+      "engineering_risk": "MEDIUM",
+      "commercial_risk": "MEDIUM",
+      "parity_prob": 0.98,
+      "evaluated_at_utc": "2027-01-01 06:02:11 UTC",
+      "summary": "[DEMO MODE \u2014 Quantitative engines ran live] Barcelona-based Vocals fits our Pre-Seed/Seed general_tech thesis with an estimated TRL 4. Monte Carlo TEA (3,000 runs) yields a P50 cost of 107.74 $/unit vs. incumbent 180.0 $/unit (98.0% parity probability). Recommend technical deep dive focused on certified test curves, BOM lock-in, Dutch/EU netcongestie deployment fit, and CE/UL timeline."
+    },
+    {
+      "startup_name": "Europe\u2019s Hydrogen Pipeline Plans Need a Customer Check",
+      "stage": "pre-seed",
+      "sector": "energy_engineering",
+      "verdict": "DEEP_DILIGENCE",
+      "overall_score": 7.17,
+      "trl_estimate": 4,
+      "science_risk": "LOW",
+      "engineering_risk": "MEDIUM",
+      "commercial_risk": "MEDIUM",
+      "parity_prob": 0.98,
+      "evaluated_at_utc": "2027-01-01 06:01:08 UTC",
+      "summary": "[DEMO MODE \u2014 Quantitative engines ran live] Europe\u2019s Hydrogen Pipeline Plans Need a Customer Check fits our Pre-Seed/Seed energy_engineering thesis with an estimated TRL 4. Monte Carlo TEA (3,000 runs) yields a P50 cost of 107.74 $/unit vs. incumbent 180.0 $/unit (98.0% parity probability). Recommend technical deep dive focused on certified test curves, BOM lock-in, Dutch/EU netcongestie deploymen"
+    },
     {
       "startup_name": "Germany\u2019s HYTING",
       "stage": "pre-seed",
@@ -158,6 +186,20 @@
       "summary": "As a Pre-Seed DeepTech investor in the Benelux region, we evaluate this Delft University of Technology spinout targeting fast-charging hard carbon anodes for batteries. While the techno-economic analysis models an attractive P50 unit cost of $58.25/kWh and a high probability of undercutting incumbents, the startup currently sits at TRL 4 with zero energy density, cycle life, or BOM breakdown data."
     },
     {
+      "startup_name": "University of Twente \u2014 Advancing electrochemical impedance analysis...",
+      "stage": "pre-seed",
+      "sector": "energy_engineering",
+      "verdict": "PASS",
+      "overall_score": 6.15,
+      "trl_estimate": 4,
+      "science_risk": "MEDIUM",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": 1.0,
+      "evaluated_at_utc": "2027-01-01 06:01:36 UTC",
+      "summary": "The University of Twente spinout introduces advanced mathematical and algorithmic innovations in the distribution of relaxation times (DRT) for electrochemical impedance spectroscopy (EIS), published in Joule (2024). While the scientific foundation at TRL 4 is robust and backed by strong academic citations, the venture currently suffers from a lack of commercial validation, hardware specifications"
+    },
+    {
       "startup_name": "University of Twente \u2014 Monte Carlo methods, 70 years after \u201cEquatio...",
       "stage": "pre-seed",
       "sector": "electronic_engineering",
@@ -228,6 +270,20 @@
       "summary": "New Mexico Tech's snowpack darkening modeling initiative represents an academically robust scientific undertaking at TRL 4, led by credible researcher Enrico Zorzetto. However, the startup suffers from a total lack of commercial artifacts, including a missing pitch deck, financial model, and hardware BOM specifications. The techno-economic assessment highlights an untenable +7668.1% Green Premium "
     },
     {
+      "startup_name": "China\u2019s E-Methanol Gain Is Russia\u2019s LNG Loss As EU Ban Kicks In",
+      "stage": "pre-seed",
+      "sector": "energy_engineering",
+      "verdict": "PASS",
+      "overall_score": 4.92,
+      "trl_estimate": 6,
+      "science_risk": "MEDIUM",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": 0.98,
+      "evaluated_at_utc": "2027-01-01 06:01:19 UTC",
+      "summary": "As Managing Partner reviewing this pre-seed e-methanol sustainability opportunity, we find the macroeconomic tailwinds compelling\u2014specifically the 2027 EU ban on Russian LNG and a modeled P50 green premium of -$72.26/unit undercutting incumbents. However, the startup suffers from a critical lack of operational transparency, including completely absent founder bios, zero proprietary IP disclosures,"
+    },
+    {
       "startup_name": "Malm\u00f6-based Crowdster",
       "stage": "pre-seed",
       "sector": "general_tech",
@@ -254,6 +310,20 @@
       "parity_prob": 0.98,
       "evaluated_at_utc": "2026-12-31 06:01:35 UTC",
       "summary": "Cary Institute represents fundamental biogeochemical and microbial research rather than a venture-scale deeptech startup. Operating at TRL 3, the project studies riverine carbon and nitrogen responses to landslides but completely lacks a commercial product roadmap, scalable deployment data, or proprietary patent defensibility. While the TEA model projects favorable unit costs beating incumbents, t"
+    },
+    {
+      "startup_name": "British CleanTech startup Arenko",
+      "stage": "pre-seed",
+      "sector": "energy_engineering",
+      "verdict": "OUT_OF_MANDATE",
+      "overall_score": 0.0,
+      "trl_estimate": 9,
+      "science_risk": "HIGH",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": null,
+      "evaluated_at_utc": "2027-01-01 06:01:04 UTC",
+      "summary": "Automatic Pass (Out of Mandate): Stage 'series-a+' is outside target Pre-Seed/Seed mandate.; Sector aligned with target vertical: 'energy_engineering'. Skipping full Investment Committee deep dive to conserve partner time and compute."
     },
     {
       "startup_name": "Bionic hand developer BionIT Labs",
