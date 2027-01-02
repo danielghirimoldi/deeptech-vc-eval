@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2027-01-01 06:02:12 UTC",
-  "count": 26,
+  "updated_at_utc": "2027-01-02 06:02:23 UTC",
+  "count": 31,
   "note": "Sanitized public demo snapshot (partner notes, private files, and credentials excluded).",
   "deals": [
     {
@@ -172,6 +172,20 @@
       "summary": "The Institute for Atomic and Molecular Physics metasurface roadmap presents an extraordinary scientific pedigree, highlighted by co-founders like Mark L. Brongersma (h-index 108) and Arseniy I. Kuznetsov (h-index 61). At TRL 4, the core technology leverages Mie-resonances in dielectric nanostructures to deliver a compelling P50 unit cost of $33.67 against a $120.00 incumbent benchmark (zero Green "
     },
     {
+      "startup_name": "California Institute of Technology",
+      "stage": "pre-seed",
+      "sector": "electronic_engineering",
+      "verdict": "DEEP_DILIGENCE",
+      "overall_score": 6.67,
+      "trl_estimate": 3,
+      "science_risk": "MEDIUM",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": 0.9973,
+      "evaluated_at_utc": "2027-01-02 06:00:58 UTC",
+      "summary": "As a deeptech Pre-Seed/Seed fund operating across the Benelux and European ecosystem, we evaluated the California Institute of Technology spinout led by Prof. Alireza Marandi focusing on semiconductor-gain-integrated nonlinear nanophotonic circuits in lithium niobate. The foundational science is world-class, underpinned by an exceptional academic pedigree (h-index 51, over 12,700 citations). The T"
+    },
+    {
       "startup_name": "Delft University of Technology \u2014 Origin of fast charging in hard carbon anode...",
       "stage": "pre-seed",
       "sector": "energy_engineering",
@@ -256,6 +270,34 @@
       "summary": "Italy's Space Factory operates at TRL 5 in the highly competitive aerospace domain of atmospheric reentry and microgravity experimentation, having secured a \u20ac2.4M initial capital raise led by Graded Holding. While Monte Carlo TEA modeling projects attractive unit costs ($297k P50 vs. $800k incumbent) and a high probability of beating incumbents, the company faces severe capital constraints relativ"
     },
     {
+      "startup_name": "Leiden University \u2014 Quantum Computing for High-Energy Physics: S...",
+      "stage": "pre-seed",
+      "sector": "general_tech",
+      "verdict": "PASS",
+      "overall_score": 5.7,
+      "trl_estimate": 4,
+      "science_risk": "MEDIUM",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": 0.0,
+      "evaluated_at_utc": "2027-01-02 06:01:23 UTC",
+      "summary": "As Managing Partner reviewing this Leiden University quantum computing spinout for high-energy physics, we recommend a strict PASS. While the founding academic pedigree is world-class (e.g., Karl L. R. Jansen h-index 87, Ivano Tavernelli h-index 80), the startup suffers from a complete absence of a commercial product roadmap, standalone hardware BOM, and proprietary architecture. Furthermore, the "
+    },
+    {
+      "startup_name": "French MedTech IMPLANET",
+      "stage": "pre-seed",
+      "sector": "general_tech",
+      "verdict": "PASS",
+      "overall_score": 5.53,
+      "trl_estimate": 9,
+      "science_risk": "LOW",
+      "engineering_risk": "MEDIUM",
+      "commercial_risk": "HIGH",
+      "parity_prob": 0.98,
+      "evaluated_at_utc": "2027-01-02 06:01:56 UTC",
+      "summary": "French MedTech IMPLANET operates in the orthopaedic and spinal surgery device sector with a claimed TRL 9 status and favorable unit economics (P50 cost of 107.74 $/unit vs. 180.00 $/unit incumbent benchmark). However, the evidence bundle reveals severe operational and verification gaps, notably a total absence of technical datasheets for implant materials or structural load testing. Furthermore, t"
+    },
+    {
       "startup_name": "New Mexico Institute of Mining and Technology",
       "stage": "pre-seed",
       "sector": "sustainability",
@@ -310,6 +352,34 @@
       "parity_prob": 0.98,
       "evaluated_at_utc": "2026-12-31 06:01:35 UTC",
       "summary": "Cary Institute represents fundamental biogeochemical and microbial research rather than a venture-scale deeptech startup. Operating at TRL 3, the project studies riverine carbon and nitrogen responses to landslides but completely lacks a commercial product roadmap, scalable deployment data, or proprietary patent defensibility. While the TEA model projects favorable unit costs beating incumbents, t"
+    },
+    {
+      "startup_name": "US DoD Banks On Un-Crewed Fully Solar Powered Electric Aircraft",
+      "stage": "pre-seed",
+      "sector": "energy_engineering",
+      "verdict": "OUT_OF_MANDATE",
+      "overall_score": 0.0,
+      "trl_estimate": 8,
+      "science_risk": "HIGH",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": null,
+      "evaluated_at_utc": "2027-01-02 06:02:21 UTC",
+      "summary": "Automatic Pass (Out of Mandate): Stage 'series-a+' is outside target Pre-Seed/Seed mandate.; Sector aligned with target vertical: 'energy_engineering'. Skipping full Investment Committee deep dive to conserve partner time and compute."
+    },
+    {
+      "startup_name": "Kehua Tech Ranks No. 1 in Global PCS (>750 kW) Shipments Among Chin...",
+      "stage": "pre-seed",
+      "sector": "electronic_engineering",
+      "verdict": "OUT_OF_MANDATE",
+      "overall_score": 0.0,
+      "trl_estimate": 9,
+      "science_risk": "HIGH",
+      "engineering_risk": "HIGH",
+      "commercial_risk": "HIGH",
+      "parity_prob": null,
+      "evaluated_at_utc": "2027-01-02 06:02:19 UTC",
+      "summary": "Automatic Pass (Out of Mandate): Stage 'series-a+' is outside target Pre-Seed/Seed mandate.; Sector aligned with target vertical: 'electronic_engineering'. Skipping full Investment Committee deep dive to conserve partner time and compute."
     },
     {
       "startup_name": "British CleanTech startup Arenko",
